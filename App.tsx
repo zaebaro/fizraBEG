@@ -26,26 +26,33 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-black flex items-center justify-center p-0 md:p-4">
-      <div className="w-full max-w-md bg-black md:rounded-[3rem] md:shadow-2xl md:shadow-orange-500/10 overflow-hidden min-h-screen md:min-h-[844px] border-0 md:border-[8px] border-zinc-900">
+    <div className="h-[100dvh] w-full bg-black flex items-center justify-center">
+      {/* Container simulating a phone screen. On mobile it's 100% of the viewport */}
+      <div className="w-full h-full md:h-[844px] md:max-w-[390px] bg-black md:rounded-[3rem] md:shadow-[0_0_100px_rgba(249,115,22,0.15)] overflow-hidden relative md:border-[8px] border-zinc-900">
         {currentScreen === Screen.SETUP ? (
-          <SetupScreen 
-            data={workoutData} 
-            onUpdate={handleUpdateData} 
-            onNext={() => setCurrentScreen(Screen.PREVIEW)} 
-          />
+          <div className="h-full overflow-y-auto pb-safe">
+            <SetupScreen 
+              data={workoutData} 
+              onUpdate={handleUpdateData} 
+              onNext={() => setCurrentScreen(Screen.PREVIEW)} 
+            />
+          </div>
         ) : (
-          <WorkoutScreen 
-            data={workoutData} 
-            onUpdatePoints={handleUpdatePoints}
-            onBack={() => setCurrentScreen(Screen.SETUP)} 
-          />
+          <div className="h-full w-full">
+            <WorkoutScreen 
+              data={workoutData} 
+              onUpdatePoints={handleUpdatePoints}
+              onBack={() => setCurrentScreen(Screen.SETUP)} 
+            />
+          </div>
         )}
       </div>
       
-      {/* Decorative desktop elements */}
-      <div className="hidden lg:block fixed left-10 bottom-10">
-        <h2 className="text-zinc-800 text-6xl font-black rotate-[-5deg]">WORKOUT<br/>RECORDER</h2>
+      {/* Decoration for Desktop only */}
+      <div className="hidden xl:block fixed left-12 bottom-12 pointer-events-none">
+        <h2 className="text-zinc-900 text-8xl font-black rotate-[-3deg] select-none leading-none opacity-50">
+          WORKOUT<br/>MAKER
+        </h2>
       </div>
     </div>
   );
