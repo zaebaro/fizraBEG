@@ -32,6 +32,10 @@ export const formatDisplayDate = (dateStr: string, timeStr: string): string => {
   if (!dateStr) return "";
   const date = new Date(dateStr);
   const options: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'long', year: 'numeric' };
-  const formattedDate = date.toLocaleDateString('ru-RU', options);
-  return `${formattedDate} г. в ${timeStr}`;
+  let formattedDate = date.toLocaleDateString('ru-RU', options);
+  
+  // Очищаем от лишних символов и приводим к нужному виду
+  formattedDate = formattedDate.replace(' г.', '').replace(' г', '').trim();
+  
+  return `${formattedDate} Г. В ${timeStr}`;
 };

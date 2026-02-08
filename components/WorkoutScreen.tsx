@@ -3,6 +3,7 @@ import React from 'react';
 import { WorkoutData } from '../types';
 import RouteCanvas from './RouteCanvas';
 import { formatDisplayDate } from '../utils';
+import AndroidStatusBar from './AndroidStatusBar';
 
 interface WorkoutScreenProps {
   data: WorkoutData;
@@ -13,8 +14,11 @@ interface WorkoutScreenProps {
 const WorkoutScreen: React.FC<WorkoutScreenProps> = ({ data, onUpdatePoints, onBack }) => {
   return (
     <div className="flex flex-col h-full w-full bg-black overflow-hidden relative select-none">
-      {/* Header - Fixed height */}
-      <header className="flex-none px-4 pt-12 pb-4 flex items-center justify-between z-20">
+      {/* Status Bar */}
+      <AndroidStatusBar />
+
+      {/* Header */}
+      <header className="flex-none px-4 pt-4 pb-4 flex items-center justify-between z-20 bg-black">
         <div className="flex items-center gap-4">
           <button onClick={onBack} className="text-white p-1 active:opacity-50 transition-opacity">
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -30,8 +34,8 @@ const WorkoutScreen: React.FC<WorkoutScreenProps> = ({ data, onUpdatePoints, onB
         </button>
       </header>
 
-      {/* Tabs - Fixed height */}
-      <nav className="flex-none flex px-6 pb-2 gap-8 text-zinc-500 text-sm font-bold z-20">
+      {/* Tabs */}
+      <nav className="flex-none flex px-6 pb-2 gap-8 text-zinc-500 text-sm font-bold z-20 bg-black">
         <div className="relative pb-1">
           <span className="text-orange-500">Маршрут</span>
           <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-orange-500 rounded-full"></div>
@@ -41,8 +45,8 @@ const WorkoutScreen: React.FC<WorkoutScreenProps> = ({ data, onUpdatePoints, onB
         <span className="opacity-40">Подробно</span>
       </nav>
 
-      {/* Main Map Content - Flexible height, takes all available space */}
-      <main className="flex-1 relative border-y border-zinc-900/50 min-h-0">
+      {/* Main Map Content */}
+      <main className="flex-1 relative border-y border-zinc-900/50 min-h-0 bg-black">
         <RouteCanvas 
           bgImage={data.bgImage} 
           onPointsUpdate={onUpdatePoints}
@@ -50,57 +54,63 @@ const WorkoutScreen: React.FC<WorkoutScreenProps> = ({ data, onUpdatePoints, onB
         />
         
         {/* Right side floating icons */}
-        <div className="absolute right-4 top-4 flex flex-col gap-3 z-30 pointer-events-none">
-          <button className="w-10 h-10 bg-black/40 backdrop-blur-xl rounded-full flex items-center justify-center border border-white/10 shadow-xl pointer-events-auto active:scale-90 transition-transform">
-            <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div className="absolute right-4 top-8 flex flex-col items-center gap-6 z-40 pointer-events-none">
+          <button className="flex-none w-12 h-12 bg-black/50 backdrop-blur-3xl rounded-full flex items-center justify-center border border-white/20 shadow-2xl pointer-events-auto active:scale-90 transition-transform">
+            <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
             </svg>
           </button>
-          <button className="w-10 h-10 bg-black/40 backdrop-blur-xl rounded-full flex items-center justify-center border border-white/10 shadow-xl pointer-events-auto active:scale-90 transition-transform">
-            <span className="text-[10px] font-black text-white">KM</span>
-          </button>
+          
+          <div className="flex-none w-12 h-12 bg-black/50 backdrop-blur-3xl rounded-full flex items-center justify-center border border-white/20 shadow-2xl">
+            <span className="text-[12px] font-black text-white tracking-widest leading-none">KM</span>
+          </div>
         </div>
       </main>
 
-      {/* Bottom Stats Section - Fixed height */}
-      <footer className="flex-none bg-[#050505] pt-6 pb-12 px-6 z-30 shadow-[0_-20px_40px_rgba(0,0,0,0.8)] border-t border-zinc-900">
-        <div className="flex items-end justify-between mb-6">
-          <div className="space-y-1">
-            <div className="flex items-baseline gap-1.5">
-              <span className="text-6xl font-black tracking-tighter text-white leading-none">
+      {/* Bottom Stats Section */}
+      <footer className="flex-none bg-black pt-8 pb-14 px-6 z-30 shadow-[0_-20px_40px_rgba(0,0,0,0.8)] border-t border-zinc-900">
+        <div className="flex items-start justify-between mb-10">
+          <div className="flex flex-col">
+            <div className="flex items-baseline">
+              <span className="text-[5.5rem] font-[1000] tracking-tighter text-white leading-[0.7] mb-2">
                 {data.distance.toFixed(2).replace('.', ',')}
               </span>
-              <span className="text-sm font-black text-zinc-400">KM</span>
+              <span className="text-xl font-black text-white ml-2">KM</span>
             </div>
-            <p className="text-[11px] font-bold text-zinc-500 uppercase tracking-widest leading-none mt-1">
+            {/* Четкий отступ mt-6 гарантирует, что дата всегда будет под цифрами */}
+            <p className="text-[11px] font-bold text-zinc-500 uppercase tracking-widest mt-6 leading-none whitespace-nowrap">
               {formatDisplayDate(data.date, data.time)}
             </p>
           </div>
           
-          <div className="bg-orange-500/10 border border-orange-500/20 px-4 py-1.5 rounded-full mb-2">
-            <span className="text-[10px] font-black text-orange-500 tracking-tighter">ДИНАМИЧЕСКОЕ ОТСЛЕЖИВАНИЕ</span>
+          <div className="mt-3">
+            <div className="bg-orange-500/5 border border-orange-500/20 px-4 py-2 rounded-full">
+              <span className="text-[10px] font-black text-orange-500 tracking-tighter uppercase whitespace-nowrap">Динамическое отслеживание</span>
+            </div>
           </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-6 pt-4 border-t border-zinc-800/30">
-          <div className="space-y-1">
+        <div className="grid grid-cols-3 gap-6 pt-8 border-t border-zinc-900">
+          <div className="space-y-2">
             <p className="text-[10px] text-zinc-500 uppercase tracking-widest font-bold">Длительность</p>
-            <p className="text-xl font-black text-white leading-none">{data.duration}</p>
+            <p className="text-2xl font-black text-white leading-none">{data.duration}</p>
           </div>
-          <div className="space-y-1">
+          <div className="space-y-2">
             <p className="text-[10px] text-zinc-500 uppercase tracking-widest font-bold">Темп</p>
-            <p className="text-xl font-black text-white leading-none">{data.pace}</p>
+            <p className="text-2xl font-black text-white leading-none">{data.pace}</p>
           </div>
-          <div className="space-y-1">
+          <div className="space-y-2">
             <p className="text-[10px] text-zinc-500 uppercase tracking-widest font-bold">Калории</p>
-            <p className="text-xl font-black text-white leading-none">{data.calories} <span className="text-[10px] font-bold text-zinc-500">ккал</span></p>
+            <p className="text-2xl font-black text-white leading-none">
+              {data.calories} <span className="text-xs font-bold text-zinc-500 lowercase">ккал</span>
+            </p>
           </div>
         </div>
         
-        <div className="mt-8 flex items-center justify-center gap-2 opacity-15 grayscale">
-          <div className="bg-white h-3 w-12 rounded-sm"></div>
-          <span className="text-[8px] font-bold text-zinc-400 uppercase tracking-widest">Google Maps Engine</span>
+        <div className="mt-12 flex items-center justify-center gap-2 opacity-20 grayscale">
+          <div className="bg-white h-3 w-16 rounded-sm"></div>
+          <span className="text-[9px] font-bold text-zinc-400 uppercase tracking-widest">Google Maps Engine</span>
         </div>
       </footer>
     </div>

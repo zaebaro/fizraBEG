@@ -60,7 +60,6 @@ const RouteCanvas: React.FC<RouteCanvasProps> = ({ bgImage, onPointsUpdate, init
     ctx.stroke();
   }, [points]);
 
-  // Стабильное изменение размера через ResizeObserver
   useEffect(() => {
     const container = containerRef.current;
     const canvas = canvasRef.current;
@@ -70,11 +69,10 @@ const RouteCanvas: React.FC<RouteCanvasProps> = ({ bgImage, onPointsUpdate, init
       const entry = entries[0];
       if (entry) {
         const { width, height } = entry.contentRect;
-        // Устанавливаем размер холста только если он изменился и не равен 0
         if (width > 0 && height > 0) {
           canvas.width = width;
           canvas.height = height;
-          draw(); // Перерисовываем после изменения размера
+          draw();
         }
       }
     });
@@ -152,20 +150,6 @@ const RouteCanvas: React.FC<RouteCanvasProps> = ({ bgImage, onPointsUpdate, init
         onTouchMove={handleMove}
         onTouchEnd={handleEnd}
       />
-      <div className="absolute top-4 right-4 z-20">
-        <button 
-          onClick={(e) => { 
-            e.stopPropagation(); 
-            setPoints([]); 
-            onPointsUpdate([]); 
-          }}
-          className="bg-black/60 backdrop-blur-md p-3 rounded-full border border-white/10 active:scale-90 transition-transform"
-        >
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-          </svg>
-        </button>
-      </div>
     </div>
   );
 };
